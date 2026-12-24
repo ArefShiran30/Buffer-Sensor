@@ -14,6 +14,47 @@ SensorBuffer::SensorBuffer(std::size_t initialCapacity)
     }
 }
 
+
+
+
+SensorBuffer &SensorBuffer::operator=(const SensorBuffer &other) {
+    // Check self-assignment
+    if (this == &other) {
+        return *this;
+    }
+
+    double *newData = nullptr;
+
+    if (other.capacity > 0) {
+        // Allocate new memory
+        newData = new double[other.capacity];
+
+        // Copy existing readings
+        for (std::size_t i = 0; i < other.size; i++) {
+            newData[i] = other.data[i];
+        }
+    }
+
+    // Delete old memory
+    delete[] data;
+
+
+    // Update data, size and capacity
+    data = newData;
+    size = other.size;
+    capacity = other.capacity;
+
+    return *this;
+}
+
+
+
+
+
+
+
+
+
 SensorBuffer::~SensorBuffer() {
     delete[] data;
 }
@@ -126,32 +167,3 @@ SensorBuffer::SensorBuffer(const SensorBuffer &other)
 }
 
 
-SensorBuffer &SensorBuffer::operator=(const SensorBuffer &other) {
-    // Check self-assignment
-    if (this == &other) {
-        return *this;
-    }
-
-    double *newData = nullptr;
-
-    if (other.capacity > 0) {
-        // Allocate new memory
-        newData = new double[other.capacity];
-
-        // Copy existing readings
-        for (std::size_t i = 0; i < other.size; i++) {
-            newData[i] = other.data[i];
-        }
-    }
-
-    // Delete old memory
-    delete[] data;
-
-
-    // Update data, size and capacity
-    data = newData;
-    size = other.size;
-    capacity = other.capacity;
-
-    return *this;
-}
